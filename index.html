@@ -372,18 +372,35 @@
 </div>
 
 <script>
+var LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbwoxJdDiSXmKlNmH_9kusgrDuj3S0A24pFtvsa1RYa3b-9QZ6uXJeB74b6Ob5pXBTKK/exec';
 document.getElementById('bookingForm').addEventListener('submit', function (e) {
   e.preventDefault();
   var f = e.target;
+  var data = {
+    ten: f.ten.value,
+    sdt: f.sdt.value,
+    tinh: f.tinh.value,
+    dichvu: f.dichvu.value,
+    mota: f.mota.value || ''
+  };
+  // Gửi về Google Sheet (không chặn thao tác của khách nếu mạng chậm/lỗi)
+  try {
+    fetch(LEAD_ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(data)
+    }).catch(function(){});
+  } catch (err) {}
   var text = 'ĐẶT LỊCH THÔNG TẮC — GIANG SƠN\n' +
-    'Họ tên: ' + f.ten.value + '\n' +
-    'SĐT: ' + f.sdt.value + '\n' +
-    'Khu vực: ' + f.tinh.value + '\n' +
-    'Dịch vụ: ' + f.dichvu.value + '\n' +
-    'Mô tả: ' + (f.mota.value || '(chưa mô tả)');
+    'Họ tên: ' + data.ten + '\n' +
+    'SĐT: ' + data.sdt + '\n' +
+    'Khu vực: ' + data.tinh + '\n' +
+    'Dịch vụ: ' + data.dichvu + '\n' +
+    'Mô tả: ' + (data.mota || '(chưa mô tả)');
   var note = document.getElementById('formNote');
   if (navigator.clipboard) { navigator.clipboard.writeText(text).catch(function(){}); }
-  note.innerHTML = 'Đã ghi nhận yêu cầu và sao chép nội dung. Em đang mở Zalo — anh/chị dán (paste) vào khung chat để gửi cho Giang Sơn, hoặc gọi thẳng <a href="tel:0985339932">0985.339.932</a>.';
+  note.innerHTML = 'Đã gửi yêu cầu đặt lịch thành công. Em đang mở Zalo — anh/chị có thể dán (paste) nội dung đã sao chép để nhắn thêm cho Giang Sơn, hoặc gọi thẳng <a href="tel:0985339932">0985.339.932</a>.';
   window.open('https://zalo.me/0985339932', '_blank');
 });
 </script>
