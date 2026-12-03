@@ -229,6 +229,8 @@ a { color: var(--green-dark); }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); }
 .gallery figcaption { font-size: 14px; color: var(--muted); padding-top: 8px; text-align: center; }
+.gallery video { width: 100%; height: auto; display: block; border-radius: var(--radius); border: 1px solid var(--line); background: #000; }
+.video-title { margin: 30px 0 14px; }
 .reviews-pending {
   margin-top: 22px; background: var(--card); border: 1px dashed var(--line);
   border-radius: var(--radius); padding: 20px; text-align: center;
